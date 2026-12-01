@@ -3,230 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BTR కథ</title>
-<meta name="theme-color" content="#d9480f">
+<title>BTR Previz Studio</title>
+<meta name="theme-color" content="#171b2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BTR కథ">
+<meta name="apple-mobile-web-app-title" content="BTR Studio">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{
-  --bg:#f3f5f8; --surface:#fff; --ink:#18212e; --muted:#5d6b7c; --line:#d9dee6;
-  --accent:#d9480f; --accent-ink:#fff; --soft:#fff1e8; --ok:#2b8a3e; --danger:#c92a2a;
-  --font:"Kohinoor Telugu","Telugu Sangam MN",-apple-system,system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){:root{
-  --bg:#0f141c; --surface:#18202b; --ink:#e8edf3; --muted:#9aa7b6; --line:#2a3544;
-  --accent:#ff7a3d; --accent-ink:#1a0e05; --soft:#2a1a10; --ok:#69db7c; --danger:#ff8787; color-scheme:dark}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-header .in{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
-.brand{flex:1;min-width:0;font-weight:700;font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand small{display:block;font-weight:400;font-size:.72rem;color:var(--muted);line-height:1.2}
-main{max-width:720px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-button{font:inherit;color:inherit;cursor:pointer}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem;min-height:44px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.danger{color:var(--danger)}
-.btn.small{min-height:36px;padding:4px 12px;font-size:.85rem}
-.icon{border:none;background:none;font-size:1.7rem;min-width:44px;min-height:44px;line-height:1}
-.status{font-size:.78rem;color:var(--ok);white-space:nowrap}
-h1{font-size:1.5rem;margin:4px 0}
-.lead{color:var(--muted);margin:0 0 14px;font-size:.92rem}
-.list{display:grid;gap:10px}
-.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.card .t{font-weight:700;font-size:1.12rem}
-.card .m{color:var(--muted);font-size:.82rem}
-.card .p{color:var(--muted);font-size:.9rem;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tabs{display:flex;gap:6px;margin:8px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
-.tab{flex:1;border:none;background:none;border-radius:999px;padding:8px 0;font-weight:700;font-size:1rem;color:var(--muted);min-height:40px}
-.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
-.field{display:grid;gap:4px;margin-bottom:16px}
-.field .lab{display:flex;align-items:center;gap:8px;font-weight:700}
-.field .lab span{flex:1;font-weight:400;font-size:.78rem;color:var(--muted)}
-input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.7;-webkit-appearance:none}
-textarea{resize:vertical;min-height:100px}
-textarea.big{min-height:300px}
-.title-in{font-weight:700;font-size:1.35rem}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.spacer{flex:1}
-.empty{border:1px dashed var(--line);border-radius:14px;padding:20px;color:var(--muted);text-align:center}
-.notice{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:10px 0}
-.fab{position:fixed;right:max(16px,calc(env(safe-area-inset-right) + 16px));bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:.9rem}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.9rem;z-index:9}
-.sect{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#171b2c;color:#f4efe4;font-family:-apple-system,"Kohinoor Telugu",system-ui,sans-serif}
+.c{height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+h1{font-size:1.3rem;margin:18px 0 4px;letter-spacing:.04em}
+p{opacity:.7;margin:0 0 22px;font-size:.95rem}
+a{display:inline-block;background:#e4a94a;color:#1b1404;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:14px;font-size:1.05rem}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <button class="icon" id="back" aria-label="వెనక్కి" hidden>‹</button>
-  <div class="brand" id="brand"><span id="bt">BTR కథ</span><small id="bs">కథ, స్క్రీన్‌ప్లే · మీ phone లోనే</small></div>
-  <span class="status" id="status" aria-live="polite"></span>
-</div></header>
-
-<main>
-  <div id="home">
-    <h1>నా సినిమాలు</h1>
-    <p class="lead">అన్నీ ఈ iPhone లోనే సేవ్ అవుతాయి. Internet అక్కర్లేదు.</p>
-    <div class="list" id="films"></div>
-    <div class="sect">
-      <div class="row"><button class="btn small" id="backupBtn">అన్నీ కాపీ (backup)</button><button class="btn small" id="restoreBtn">backup తిరిగి పెట్టు</button></div>
-      <p class="lead" style="margin-top:8px">అప్పుడప్పుడు "అన్నీ కాపీ" నొక్కి Notes లో paste చేసి పెట్టుకోండి. app తీసేసినా కథలు పోవు.</p>
-      <div id="restoreBox" hidden>
-        <textarea id="restoreText" placeholder="ఇంతకుముందు కాపీ చేసిన backup ఇక్కడ paste చేయండి"></textarea>
-        <div class="row" style="margin-top:8px"><button class="btn primary small" id="restoreDo">తిరిగి పెట్టు</button><button class="btn small" id="restoreCancel">వద్దు</button></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="film" hidden>
-    <input type="text" id="f_title" class="title-in" placeholder="సినిమా పేరు" aria-label="సినిమా పేరు">
-    <div class="tabs" role="tablist" id="tabs">
-      <button class="tab" role="tab" id="tabStory" aria-selected="true">కథ</button>
-      <button class="tab" role="tab" id="tabSp" aria-selected="false">స్క్రీన్‌ప్లే</button>
-    </div>
-
-    <section id="story">
-      <div id="storyFields"></div>
-      <div class="row"><button class="btn" id="copyStory">కథ మొత్తం కాపీ</button></div>
-      <div class="sect row"><span class="spacer"></span><button class="btn danger small" id="delFilm">ఈ సినిమా తీసేయి</button></div>
-      <div class="confirm" id="delFilmAsk" hidden>నిజంగా తీసేయాలా? కథ, సీన్లు అన్నీ పోతాయి. <button class="btn danger small" id="delFilmYes">అవును</button><button class="btn small" id="delFilmNo">వద్దు</button></div>
-    </section>
-
-    <section id="sp" hidden>
-      <div class="row" style="margin-bottom:10px"><button class="btn small" id="copySp">స్క్రీన్‌ప్లే మొత్తం కాపీ</button></div>
-      <div class="list" id="scenes"></div>
-      <div class="empty" id="scenesEmpty" hidden>ఇంకా సీన్లు లేవు. కింద "+ సీన్" నొక్కండి.</div>
-    </section>
-  </div>
-
-  <div id="scene" hidden>
-    <div class="field"><div class="lab">సీన్ పేరు<span>సీన్ · స్థలం · సమయం · సెకన్లు</span></div><input type="text" id="s_head" placeholder="సీన్ 1 · అడవి అంచు · రాత్రి · 0-3 సె"></div>
-    <div class="field"><div class="lab">ఏం జరుగుతుంది<span>క్షణం క్షణం, మాటలు</span></div><textarea id="s_text" class="big"></textarea></div>
-    <div class="row"><button class="btn small" id="sCopy">ఈ సీన్ కాపీ</button><button class="btn small" id="sUp">↑</button><button class="btn small" id="sDown">↓</button><span class="spacer"></span><button class="btn danger small" id="sDel">తీసేయి</button></div>
-    <div class="confirm" id="sDelAsk" hidden>ఈ సీన్ తీసేయాలా? <button class="btn danger small" id="sDelYes">అవును</button><button class="btn small" id="sDelNo">వద్దు</button></div>
-  </div>
-</main>
-<button class="btn primary fab" id="fab">+ కొత్త కథ</button>
-<div class="toast" id="toast" hidden></div>
-
+<div class="c"><div>
+  <img src="icon-512.png" alt="">
+  <h1>BTR Previz Studio</h1>
+  <p>కథ · స్క్రీన్‌ప్లే · Claude</p>
+  <a id="go" href="https://claude.ai/artifact/BCZwpQKRifjbfTvamCqxAt">Studio తెరువు</a>
+</div></div>
 <script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const KEY = 'btr_katha_v1';
-  const PARTS = [['idea','1. ఆలోచన','ఒక వాక్యం'],['logline','2. లాగ్‌లైన్','ఎవరు, ఏం కావాలి, అడ్డు'],['synopsis','3. సినాప్సిస్','ఒక పేరా'],['simple','4. సింపుల్ కథ','చిన్నపిల్లకి చెప్పినట్టు'],['full','5. పూర్తి కథ','సీన్ల వారీగా']];
-  let data = { films: [] };
-  try { const raw = localStorage.getItem(KEY); if (raw) data = JSON.parse(raw); } catch (e) {}
-  if (!Array.isArray(data.films)) data.films = [];
-  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  const S = { view: 'home', tab: 'story', fid: null, sid: null };
-  let saveT = null;
-  function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(data)); $('status').textContent = 'సేవ్ ✓'; setTimeout(() => ($('status').textContent = ''), 1500); } catch (e) { toast('సేవ్ కాలేదు: phone లో ఖాళీ చూడండి'); } }, 400); }
-  const film = () => data.films.find((f) => f.id === S.fid);
-  const scene = () => { const f = film(); return f && f.scenes.find((s) => s.id === S.sid); };
-  const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const fmt = (ms) => ms ? new Date(ms).toLocaleString('te-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-  function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => (el.hidden = true), 1800); }
-  async function copy(text) { try { await navigator.clipboard.writeText(text); toast('కాపీ అయింది ✓'); } catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); toast('కాపీ అయింది ✓'); } catch (_) { toast('కాపీ కాలేదు'); } ta.remove(); } }
-  const storyText = (f) => '# ' + (f.title || '') + '\n\n' + PARTS.map(([k, l]) => '## ' + l + '\n' + (f[k] || '')).join('\n\n');
-  const spText = (f) => '# ' + (f.title || '') + ' · స్క్రీన్‌ప్లే\n\n' + f.scenes.map((s) => '## ' + (s.heading || '') + '\n' + (s.text || '')).join('\n\n');
-
-  // story fields
-  const sf = $('storyFields');
-  for (const [k, l, h] of PARTS) {
-    const d = document.createElement('div'); d.className = 'field';
-    const lab = document.createElement('div'); lab.className = 'lab'; lab.append(l); const sp = document.createElement('span'); sp.textContent = h; lab.append(sp);
-    const c = document.createElement('button'); c.className = 'btn small'; c.textContent = 'కాపీ'; c.onclick = () => copy($('f_' + k).value); lab.append(c);
-    const ta = document.createElement('textarea'); ta.id = 'f_' + k; if (k === 'full') ta.className = 'big';
-    ta.addEventListener('input', () => { const f = film(); if (!f) return; f[k] = ta.value; f.updatedAt = Date.now(); save(); });
-    d.append(lab, ta); sf.append(d);
-  }
-
-  function show(view) {
-    S.view = view;
-    $('home').hidden = view !== 'home'; $('film').hidden = view !== 'film'; $('scene').hidden = view !== 'scene';
-    $('story').hidden = S.tab !== 'story'; $('sp').hidden = S.tab !== 'sp';
-    $('back').hidden = view === 'home';
-    $('fab').hidden = view === 'scene' || (view === 'film' && S.tab === 'story');
-    $('fab').textContent = view === 'home' ? '+ కొత్త కథ' : '+ సీన్';
-    const f = film();
-    $('bt').textContent = view === 'home' ? 'BTR కథ' : (f && f.title) || 'కొత్త కథ';
-    $('bs').textContent = view === 'home' ? 'కథ, స్క్రీన్‌ప్లే · మీ phone లోనే' : view === 'scene' ? 'సీన్ రాయడం' : S.tab === 'story' ? 'కథ · 5 భాగాలు' : 'స్క్రీన్‌ప్లే · ' + (f ? f.scenes.length : 0) + ' సీన్లు';
-    if (view === 'home') renderFilms(); if (view === 'film' && S.tab === 'sp') renderScenes();
-    window.scrollTo(0, 0);
-  }
-  function setTab(t) { S.tab = t; $('tabStory').setAttribute('aria-selected', t === 'story'); $('tabSp').setAttribute('aria-selected', t === 'sp'); show('film'); }
-  function renderFilms() {
-    const box = $('films'); box.textContent = '';
-    const list = [...data.films].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-    if (!list.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'ఇంకా సినిమాలు లేవు. కింద "+ కొత్త కథ" నొక్కి మొదలుపెట్టండి.'; box.append(e); return; }
-    for (const f of list) {
-      const b = document.createElement('button'); b.className = 'card';
-      const t = document.createElement('div'); t.className = 't'; t.textContent = f.title || 'పేరు లేని కథ';
-      const m = document.createElement('div'); m.className = 'm'; m.textContent = fmt(f.updatedAt) + ' · ' + f.scenes.length + ' సీన్లు';
-      const p = document.createElement('div'); p.className = 'p'; p.textContent = f.logline || f.idea || '';
-      b.append(t, m, p); b.onclick = () => openFilm(f.id); box.append(b);
-    }
-  }
-  function renderScenes() {
-    const f = film(); const box = $('scenes'); box.textContent = '';
-    $('scenesEmpty').hidden = f.scenes.length > 0;
-    for (const s of f.scenes) {
-      const b = document.createElement('button'); b.className = 'card';
-      const h = document.createElement('div'); h.className = 't'; h.style.fontSize = '1rem'; h.textContent = s.heading || 'పేరు లేని సీన్';
-      const p = document.createElement('div'); p.className = 'p'; p.textContent = (s.text || '').replace(/\s+/g, ' ').slice(0, 160);
-      b.append(h, p); b.onclick = () => openScene(s.id); box.append(b);
-    }
-  }
-  function openFilm(id) {
-    S.fid = id; const f = film();
-    $('f_title').value = f.title || ''; for (const [k] of PARTS) $('f_' + k).value = f[k] || '';
-    $('delFilmAsk').hidden = true; setTab('story');
-  }
-  function openScene(id) { S.sid = id; const s = scene(); $('s_head').value = s.heading || ''; $('s_text').value = s.text || ''; $('sDelAsk').hidden = true; show('scene'); }
-
-  $('f_title').addEventListener('input', (e) => { const f = film(); f.title = e.target.value; f.updatedAt = Date.now(); $('bt').textContent = f.title || 'కొత్త కథ'; save(); });
-  $('s_head').addEventListener('input', (e) => { const s = scene(); s.heading = e.target.value; film().updatedAt = Date.now(); save(); });
-  $('s_text').addEventListener('input', (e) => { const s = scene(); s.text = e.target.value; film().updatedAt = Date.now(); save(); });
-  $('tabStory').onclick = () => setTab('story');
-  $('tabSp').onclick = () => setTab('sp');
-  $('back').onclick = () => { if (S.view === 'scene') { S.sid = null; setTab('sp'); } else { S.fid = null; show('home'); } };
-  $('fab').onclick = () => {
-    if (S.view === 'home') { const f = { id: nid(), title: '', idea: '', logline: '', synopsis: '', simple: '', full: '', scenes: [], createdAt: Date.now(), updatedAt: Date.now() }; data.films.push(f); save(); openFilm(f.id); setTimeout(() => $('f_title').focus(), 60); }
-    else { const f = film(); const s = { id: nid(), heading: 'సీన్ ' + (f.scenes.length + 1) + ' · ', text: '' }; f.scenes.push(s); f.updatedAt = Date.now(); save(); openScene(s.id); setTimeout(() => $('s_text').focus(), 60); }
-  };
-  function move(d) { const f = film(); const i = f.scenes.findIndex((s) => s.id === S.sid), j = i + d; if (j < 0 || j >= f.scenes.length) return; [f.scenes[i], f.scenes[j]] = [f.scenes[j], f.scenes[i]]; save(); toast('క్రమం మారింది: ' + (j + 1) + 'వ సీన్'); }
-  $('sUp').onclick = () => move(-1); $('sDown').onclick = () => move(1);
-  $('sCopy').onclick = () => { const s = scene(); copy((s.heading || '') + '\n' + (s.text || '')); };
-  $('sDel').onclick = () => ($('sDelAsk').hidden = false); $('sDelNo').onclick = () => ($('sDelAsk').hidden = true);
-  $('sDelYes').onclick = () => { const f = film(); f.scenes = f.scenes.filter((s) => s.id !== S.sid); save(); S.sid = null; setTab('sp'); toast('సీన్ తీసేశాను'); };
-  $('copyStory').onclick = () => copy(storyText(film()));
-  $('copySp').onclick = () => copy(spText(film()));
-  $('delFilm').onclick = () => ($('delFilmAsk').hidden = false); $('delFilmNo').onclick = () => ($('delFilmAsk').hidden = true);
-  $('delFilmYes').onclick = () => { data.films = data.films.filter((f) => f.id !== S.fid); save(); S.fid = null; show('home'); toast('సినిమా తీసేశాను'); };
-  $('backupBtn').onclick = () => copy('BTR-KATHA-BACKUP\n' + JSON.stringify(data));
-  $('restoreBtn').onclick = () => { $('restoreBox').hidden = false; $('restoreText').focus(); };
-  $('restoreCancel').onclick = () => { $('restoreBox').hidden = true; $('restoreText').value = ''; };
-  $('restoreDo').onclick = () => {
-    try {
-      const t = $('restoreText').value.replace(/^\s*BTR-KATHA-BACKUP\s*/, ''); const d = JSON.parse(t);
-      if (!d || !Array.isArray(d.films)) throw 0;
-      const have = new Set(data.films.map((f) => f.id)); let n = 0;
-      for (const f of d.films) { if (!have.has(f.id)) { data.films.push(f); n++; } }
-      save(); $('restoreBox').hidden = true; $('restoreText').value = ''; renderFilms(); toast(n + ' సినిమాలు తిరిగి వచ్చాయి');
-    } catch (e) { toast('ఇది సరైన backup కాదు'); }
-  };
-  window.addEventListener('pagehide', () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} });
-  show('home');
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-})();
+setTimeout(() => { location.href = document.getElementById('go').href; }, 600);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
